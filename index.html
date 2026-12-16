@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <title>Student Showcase 2026 | Alexander Espinosa</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .navbar { background: rgba(0, 0, 0, 0.25) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-weight: 700; letter-spacing: 1px; }
+        .navbar .nav-link { font-weight: 600; }
+
+        .hero { text-align: center; color: #fff; padding: 60px 0 30px; }
+        .hero h1 { font-weight: 800; font-size: 2.5rem; }
+        .hero p { opacity: 0.85; font-size: 1.05rem; font-weight: 600; }
+
+        .board-card {
+            border: none; border-radius: 18px; overflow: hidden; background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            height: 100%;
+        }
+        .board-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+        .board-card .card-header {
+            background: #2a5298; color: #fff; text-align: center; padding: 1.3rem; border: none;
+        }
+        .board-card .card-header h5 { font-weight: 800; margin: 0 0 0.3rem; }
+        .board-card .card-header small { font-weight: 600; opacity: 0.9; }
+        .board-card .card-body { padding: 1.3rem; text-align: center; }
+        .board-card .card-body p { font-weight: 500; }
+        .board-card .btn { border-radius: 10px; font-weight: 700; padding: 0.6rem; background: #2a5298; border: none; }
+        .board-card .btn:hover { background: #1e3c72; }
+
+        .site-footer { text-align: center; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; font-weight: 500; padding: 30px 0 20px; }
+
+        section { scroll-margin-top: 80px; }
+        .project-card {
+            border: none; border-radius: 18px; overflow: hidden; background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        .project-card .card-header {
+            background: #2a5298; color: #fff; text-align: center; padding: 1.3rem; border: none;
+        }
+        .project-card .card-header h2 { font-weight: 800; margin-bottom: 0.2rem; }
+        .project-card .card-header p { font-weight: 600; opacity: 0.9; margin: 0; }
+        .project-card .card-footer {
+            background: #f4f6fb; border: none; text-align: center; font-size: 0.9rem; font-weight: 500; color: #6c757d;
+        }
+        .form-label { font-weight: 700; color: #3a3a5c; }
+        .form-control { border-radius: 12px; border: 2px solid #e3e3f0; padding: 0.7rem 1rem; }
+        .form-control:focus { border-color: #2a5298; box-shadow: 0 0 0 0.25rem rgba(42, 82, 152, 0.15); }
+        .btn-success { border-radius: 12px; font-weight: 700; padding: 0.7rem; background: #2a5298; border: none; }
+        .btn-success:hover { background: #1e3c72; }
+        .text-primary { color: #2a5298 !important; font-weight: 700; }
+        #result, #element_result, #output {
+            min-height: 100px; font-size: 1.05rem; background: #f8f9fa;
+            border-left: 6px solid #2a5298; border-radius: 14px; padding: 1rem;
+        }
+        #result { display: flex; align-items: center; justify-content: center; text-align: center; }
+        .alert-info { background: #eef4ff; border: 1px solid #cfe0ff; border-radius: 14px; color: #1b3a6b; }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#top">Student Showcase 2026</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#seatwork1">Seatwork 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skillstest">Skills Test</a></li>
+                <li class="nav-item"><a class="nav-link" href="#drill2">Drill 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="meet_creator.html">Meet the Creator</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="container" id="top">
+    <div class="hero">
+        <h1>My Q2 Web Projects</h1>
+        <p>Seatwork 1 &bull; Skills Test &bull; Drill 2</p>
+    </div>
+</div>
+
+<!-- ================= BOARD ================= -->
+<div class="container pb-4">
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+            <div class="card board-card">
+                <div class="card-header"><h5>ICT Club Checker</h5><small>Seatwork 1</small></div>
+                <div class="card-body">
+                    <p class="text-muted">Check if a name is on the ICT Club member list.</p>
+                    <a href="#seatwork1" class="btn btn-primary w-100">Open</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="card board-card">
+                <div class="card-header"><h5>Element Checker</h5><small>Skills Test</small></div>
+                <div class="card-body">
+                    <p class="text-muted">Look up non-metal elements and their details.</p>
+                    <a href="#skillstest" class="btn btn-primary w-100">Open</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="card board-card">
+                <div class="card-header"><h5>School Club Members</h5><small>Drill 2</small></div>
+                <div class="card-body">
+                    <p class="text-muted">Add members and view the combined club list.</p>
+                    <a href="#drill2" class="btn btn-primary w-100">Open</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SEATWORK 1 ================= -->
+<section id="seatwork1">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="project-card card">
+                    <div class="card-header">
+                        <h2>ICT Club Checker</h2>
+                        <p>Seatwork 1 &bull; 2nd Quarter</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="alert alert-info">
+                            <strong>Instructions:</strong><br>
+                            Enter the <b>first name</b> and <b>last name</b> of the candidate.
+                        </div>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" id="first_name" class="form-control form-control-lg"
+                                       placeholder="Enter First Name" autocomplete="off">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" id="last_name" class="form-control form-control-lg"
+                                       placeholder="Enter Last Name" autocomplete="off">
+                            </div>
+                            <div class="d-grid">
+                                <input type="button" value="ENTER" py-click="candidate_checker" class="btn btn-success btn-lg">
+                            </div>
+                        </form>
+                        <hr>
+                        <h5 class="text-primary">Result</h5>
+                        <div id="result">Awaiting verification...</div>
+                    </div>
+                    <div class="card-footer">Seatwork 1 &bull; 2nd Quarter &bull; ICT Club</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SKILLS TEST ================= -->
+<section id="skillstest">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="project-card card">
+                    <div class="card-header">
+                        <h2>Non-Metal Elements</h2>
+                        <p>Periodic Table Information Finder &bull; Skills Test</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="alert alert-info">
+                            <strong>Instructions:</strong><br>
+                            Enter the <b>symbol</b> of a non-metal element (Example: H, O, C, He, Ne).
+                        </div>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Element Symbol</label>
+                                <input type="text" id="element_name" class="form-control form-control-lg"
+                                       placeholder="Enter the symbol here">
+                            </div>
+                            <div class="d-grid">
+                                <input type="button" py-click="element_checker" value="Check Details"
+                                       class="btn btn-success btn-lg">
+                            </div>
+                        </form>
+                        <hr>
+                        <h5 class="text-primary">Result</h5>
+                        <div id="element_result"></div>
+                    </div>
+                    <div class="card-footer">Skills Test &bull; 2nd Quarter</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= DRILL 2 ================= -->
+<section id="drill2">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="project-card card">
+                    <div class="card-header">
+                        <h2>School Club Members</h2>
+                        <p>Drill 2 &bull; 2nd Quarter</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="alert alert-info">
+                            <strong>Instructions:</strong><br>
+                            Enter a member's <b>first name</b> and <b>last name</b> to add them to the club list.
+                        </div>
+                        <form class="mb-4">
+                            <div class="mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" id="member_first" class="form-control form-control-lg"
+                                       placeholder="Enter the first name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" id="member_last" class="form-control form-control-lg"
+                                       placeholder="Enter the last name">
+                            </div>
+                            <div class="d-grid">
+                                <input type="button" value="Submit" py-click="result_checker"
+                                       class="btn btn-success btn-lg">
+                            </div>
+                        </form>
+                        <hr>
+                        <h5 class="text-primary">Member List</h5>
+                        <div id="output"></div>
+                    </div>
+                    <div class="card-footer">Drill 2 &bull; 2nd Quarter &bull; School Club</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="site-footer">
+    &copy; 2026 Student Showcase &bull; Alexander Espinosa &bull; Grade 10 - Ruby
+</div>
+
+<py-script src="main.py"></py-script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

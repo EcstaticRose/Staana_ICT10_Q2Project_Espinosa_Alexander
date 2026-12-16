@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Meet the Creator | Student Showcase 2026</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar { background: rgba(0, 0, 0, 0.25) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-weight: 700; letter-spacing: 1px; }
+        .card {
+            border: none; border-radius: 18px; overflow: hidden; background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        .card-header { background: #2a5298; color: #fff; text-align: center; padding: 1.5rem; border: none; }
+        .card-header h2 { font-weight: 800; }
+        .card-header p { font-weight: 600; opacity: 0.9; }
+        .creator-avatar {
+            width: 120px; height: 120px; border-radius: 50%; background: #2a5298;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 2.5rem; font-weight: 800; margin: 0 auto 18px;
+        }
+        .creator-name { font-weight: 800; }
+        .creator-grade { font-weight: 600; }
+        .info-tile {
+            background: #f4f6fb; border-radius: 12px; padding: 1.1rem;
+            height: 100%; border-left: 4px solid #2a5298;
+        }
+        .info-tile h6 { color: #2a5298; font-weight: 800; margin-bottom: 0.4rem; }
+        .info-tile p { font-weight: 600; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Student Showcase 2026</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="meet_creator.html">Meet the Creator</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Meet the Creator</h2>
+                    <p class="mb-0">Project &bull; Student Showcase 2026</p>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <div class="creator-avatar">AE</div>
+                    <h3 class="creator-name mb-1">Alexander Espinosa</h3>
+                    <p class="creator-grade text-muted mb-4">Grade 10 &ndash; Ruby</p>
+                    <div class="row text-start g-3">
+                        <div class="col-md-6">
+                            <div class="info-tile">
+                                <h6>Interests</h6>
+                                <p>Fashion and money</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-tile">
+                                <h6>Hobbies</h6>
+                                <p>Earning money</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-tile">
+                                <h6>Dream</h6>
+                                <p>To open a brokerage</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-tile">
+                                <h6>Favorite Quote</h6>
+                                <p class="fst-italic">"If others can do it, let them do it."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
